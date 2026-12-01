@@ -26,7 +26,7 @@
     only drives the badge when live qty is 0 or negative.
   {%- endcomment -%}
   {%- if _variant and _variant.inventory_quantity and _variant.inventory_quantity > 0 -%}
-    {%- unless status == 'While Stocks Last' or status == 'While Stock Lasts' -%}
+    {%- unless status == 'While Stocks Last' or status == 'While Stock Lasts' or status == 'Back Order' -%}
       {%- assign status = 'In Stock' -%}
     {%- endunless -%}
   {%- endif -%}
