@@ -38,6 +38,19 @@
             "button_link": "https://esafetysupplies.com.au/pages/click-and-collect"
           }
         },
+        "slider_item_bxhKYj": {
+          "type": "slider_item",
+          "settings": {
+            "background": "shopify://shop_images/Giveaway-Web-Banner-Icy-Poles_ab7dc8bd-1fe1-451c-a191-a3df99e96a81.jpg",
+            "mobile_background": "shopify://shop_images/CNC-HomeBanner-5.webp",
+            "single_image": true,
+            "content_position": "left",
+            "title": "",
+            "description": "",
+            "button_text": "",
+            "button_link": "https://esafetysupplies.com.au/pages/click-and-collect"
+          }
+        },
         "slider_item_bnrjiK": {
           "type": "slider_item",
           "settings": {
@@ -55,6 +68,7 @@
       "block_order": [
         "slider_item_Umi4dr",
         "slider_item_wmYUEQ",
+        "slider_item_bxhKYj",
         "slider_item_bnrjiK"
       ],
       "settings": {
