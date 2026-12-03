@@ -42,7 +42,7 @@
           "type": "slider_item",
           "settings": {
             "background": "shopify://shop_images/Giveaway-Web-Banner-Icy-Poles_ab7dc8bd-1fe1-451c-a191-a3df99e96a81.jpg",
-            "mobile_background": "shopify://shop_images/CNC-HomeBanner-5.webp",
+            "mobile_background": "shopify://shop_images/Giveaway-Web-Banner-Icy-Poles_ab7dc8bd-1fe1-451c-a191-a3df99e96a81.jpg",
             "single_image": true,
             "content_position": "left",
             "title": "",
