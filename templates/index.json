@@ -16,7 +16,7 @@
           "type": "slider_item",
           "settings": {
             "background": "shopify://shop_images/CyberMonday-Web-Banner-V1_0a797e5c-9ce5-455a-9a4f-1ef2eea6fed4.jpg",
-            "mobile_background": "shopify://shop_images/CyberMonday-Web-Banner-V1_0a797e5c-9ce5-455a-9a4f-1ef2eea6fed4.jpg",
+            "mobile_background": "shopify://shop_images/image_87.jpg",
             "single_image": true,
             "content_position": "left",
             "title": "",
@@ -29,7 +29,7 @@
           "type": "slider_item",
           "settings": {
             "background": "shopify://shop_images/CNC-HomeBanner-5.webp",
-            "mobile_background": "shopify://shop_images/CNC-HomeBanner-5.webp",
+            "mobile_background": "shopify://shop_images/image_86.jpg",
             "single_image": true,
             "content_position": "left",
             "title": "",
@@ -42,7 +42,7 @@
           "type": "slider_item",
           "settings": {
             "background": "shopify://shop_images/Giveaway-Web-Banner-Icy-Poles_ab7dc8bd-1fe1-451c-a191-a3df99e96a81.jpg",
-            "mobile_background": "shopify://shop_images/Giveaway-Web-Banner-Icy-Poles_ab7dc8bd-1fe1-451c-a191-a3df99e96a81.jpg",
+            "mobile_background": "shopify://shop_images/image_84.jpg",
             "single_image": true,
             "content_position": "left",
             "title": "",
@@ -55,7 +55,7 @@
           "type": "slider_item",
           "settings": {
             "background": "shopify://shop_images/10-Years-Web-Banner-Black-3000x1406-V2.jpg",
-            "mobile_background": "shopify://shop_images/10-Years-Web-Banner-Black-3000x1406-V2_0a2f0699-f0b9-42f7-b035-6824b1e744e5.jpg",
+            "mobile_background": "shopify://shop_images/image_85.jpg",
             "single_image": true,
             "content_position": "left",
             "title": "",
