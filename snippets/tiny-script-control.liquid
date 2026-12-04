@@ -25,6 +25,11 @@
   {% assign _header = _header | remove_first: "506.io" %}
 {% endunless %}
 
+{% comment %} Powerful Form Builder price beat popup only needed on product pages {% endcomment %}
+{% unless tiny_page_name == "product" %}
+  {% assign _header = _header | remove: "powerful-form-builder" %}
+{% endunless %}
+
 {% comment %} Regios Discounts only needed on product, collection, cart, homepage and search pages {% endcomment %}
 {% unless tiny_page_name == "product" or tiny_page_name == "collection" or tiny_page_name == "cart" or tiny_page_name == "index" or tiny_page_name == "search" %}
   {% assign _header = _header | remove: "regios-automatic-discounts" %}
