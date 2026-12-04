@@ -12,7 +12,7 @@
 
 {% comment %} Rise.ai wallet widget is only relevant on cart and account pages {% endcomment %}
 {% unless tiny_page_name == "cart" or tiny_page_name == "customers" %}
-  {% assign _header = _header | remove_first: "strn.rise-ai.com" %}
+  {% assign _header = _header | remove: "rise-ai.com" %}
 {% endunless %}
 
 {% comment %} Reviews.io widget only needed on product and collection pages {% endcomment %}
