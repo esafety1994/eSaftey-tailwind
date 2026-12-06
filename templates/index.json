@@ -12,19 +12,6 @@
     "carousel_kxG3tk": {
       "type": "carousel",
       "blocks": {
-        "slider_item_Umi4dr": {
-          "type": "slider_item",
-          "settings": {
-            "background": "shopify://shop_images/CyberMonday-Web-Banner-V1_0a797e5c-9ce5-455a-9a4f-1ef2eea6fed4.jpg",
-            "mobile_background": "shopify://shop_images/image_87.jpg",
-            "single_image": true,
-            "content_position": "left",
-            "title": "",
-            "description": "",
-            "button_text": "",
-            "button_link": "shopify://blogs/esafety-blogs/cyber-monday-2026"
-          }
-        },
         "slider_item_wmYUEQ": {
           "type": "slider_item",
           "settings": {
@@ -66,7 +53,6 @@
         }
       },
       "block_order": [
-        "slider_item_Umi4dr",
         "slider_item_wmYUEQ",
         "slider_item_bxhKYj",
         "slider_item_bnrjiK"
