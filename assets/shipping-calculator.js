@@ -352,6 +352,21 @@ class ShippingCalculator extends HTMLElement {
 
   renderResults(isRemote = false) {
     if (!this.resultsEl || !this.shippingRates.length) return;
+
+    if (this.isB2B) {
+      this.resultsEl.innerHTML = `
+        <div class="sc-result-card">
+          <div class="sc-estimate-header">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#15803d" stroke-width="1.5"/><path d="M7.75 12L10.58 14.83L16.25 9.17" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Account Order Freight</span>
+          </div>
+          <div class="sc-delivery-info">
+            <p style="font-size:13px;color:#374151;margin:0;line-height:1.6">Freight is quoted separately for account orders. Most NSW, QLD and VIC metro orders are $59 + GST ($129 + GST for larger or palletised). To find out more check out our <a href="/pages/shipping" style="color:#15803d;font-weight:600">Freight Guide</a>.</p>
+          </div>
+        </div>`;
+      return;
+    }
+
     this.isFreeShipping = false;
 
     const postcode = this._lastPostcode || '';

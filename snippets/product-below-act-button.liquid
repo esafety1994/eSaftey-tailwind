@@ -1,6 +1,14 @@
 <!-- Delivery + Shipping info card -->
 <div class="pdp-main-card mt-5 mb-3">
 
+  {%- assign _pba_is_b2b = false -%}
+  {%- if customer -%}
+    {%- assign _pba_tags = customer.tags | join: ',' | downcase -%}
+    {%- if _pba_tags contains 'b2b' or customer.company != blank or customer.company_available_locations.size > 0 -%}
+      {%- assign _pba_is_b2b = true -%}
+    {%- endif -%}
+  {%- endif -%}
+
   {%- comment -%} Hide ETA when variant is on backorder — the backorder note already carries the real delivery date {%- endcomment -%}
   {%- assign _eta_variant = product.selected_or_first_available_variant -%}
   {%- assign _eta_status = '' -%}
@@ -25,7 +33,7 @@
 
 
   <!-- 3-column info grid (horizontal layout: icon left, text right) -->
-  <div class="pdp-info-grid">
+  <div class="pdp-info-grid{% if _pba_is_b2b %} pdp-info-grid--two{% endif %}">
 
     <!-- Click & Collect -->
     <button type="button" class="pdp-info-box" id="pdp-cc-toggle" aria-expanded="false" aria-controls="pdp-cc-expand">
@@ -39,8 +47,9 @@
       </div>
     </button>
 
-    <!-- Shipping Cost -->
-    <a href="#" onclick="triggerShippingEstimate(event)" class="pdp-info-box">
+    <!-- Shipping Cost (hidden for B2B — freight is quoted separately) -->
+    {%- unless _pba_is_b2b -%}
+    <button type="button" onclick="triggerShippingEstimate(event)" class="pdp-info-box">
       <div class="pdp-box-icon-wrap">
         {% render 'icon-svg-package', classes: 'pdp-box-icon pdp-icon-orange', stroke_width: 1.25 %}
       </div>
@@ -49,7 +58,8 @@
         <p class="pdp-box-sub">Calculate now</p>
         <span class="pdp-box-link">Get exact cost ›</span>
       </div>
-    </a>
+    </button>
+    {%- endunless -%}
 
     <!-- Price Beat -->
     <button type="button" class="pdp-info-box" data-price-beat-open>
@@ -181,7 +191,7 @@
       <!-- Right: action buttons -->
       <div class="pdp-cc-right">
         <a href="/pages/click-and-collect#hours" class="pdp-cc-btn-primary">View pickup hours</a>
-        <button type="button" class="pdp-cc-btn-secondary" onclick="triggerShippingEstimate(event)">Calculate delivery instead</button>
+        {% unless _pba_is_b2b %}<button type="button" class="pdp-cc-btn-secondary" onclick="triggerShippingEstimate(event)">Calculate delivery instead</button>{% endunless %}
       </div>
 
     </div>
@@ -296,6 +306,9 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin-top: 10px;
+  }
+  .pdp-info-grid--two {
+    grid-template-columns: repeat(2, 1fr);
   }
   .pdp-info-box {
     display: flex;
