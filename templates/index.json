@@ -25,6 +25,19 @@
             "button_link": "https://esafetysupplies.com.au/pages/click-and-collect"
           }
         },
+        "slider_item_7ne3tg": {
+          "type": "slider_item",
+          "settings": {
+            "background": "shopify://shop_images/Home_banner_Christmas_trading_hours_2576_x_1207_2x_2.png",
+            "mobile_background": "shopify://shop_images/eSafety_Supplies_Christmas_Hours_Banner.png",
+            "single_image": true,
+            "content_position": "left",
+            "title": "",
+            "description": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
         "slider_item_bxhKYj": {
           "type": "slider_item",
           "settings": {
@@ -54,6 +67,7 @@
       },
       "block_order": [
         "slider_item_wmYUEQ",
+        "slider_item_7ne3tg",
         "slider_item_bxhKYj",
         "slider_item_bnrjiK"
       ],
