@@ -31,12 +31,12 @@
   /* Critical: aspect-ratio lives on the track so absolute-positioned slides have a sized parent (needed for fade effect) */
   .hero-banner .glide__track {
     position: relative;
-    aspect-ratio: 1920 / 900;
+    height: 42vh;
+    min-height: 200px;
     overflow: hidden;
   }
   @media (min-width: 768px) {
     .hero-banner .glide__track {
-      aspect-ratio: auto;
       height: 46vh;
       min-height: 220px;
     }
