@@ -29,7 +29,7 @@
           "type": "slider_item",
           "settings": {
             "background": "shopify://shop_images/Home_banner_Christmas_trading_hours_2576_x_1207_2x_2.png",
-            "mobile_background": "shopify://shop_images/eSafety_Supplies_Christmas_Hours_Banner.png",
+            "mobile_background": "shopify://shop_images/eSafety-Christmas-Trading-Hours-800x500.webp",
             "single_image": true,
             "content_position": "left",
             "title": "",
