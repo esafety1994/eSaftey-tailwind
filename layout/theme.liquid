@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-AU">
   <head>
-    {% comment %} Used for Shopify and ClickCease connection for blocking bots {% endcomment %}
-    <script async src="https://ob.brilliantlocco.com/i/eed5719f92babd0ab2d33e977f6bb5ea.js" class="ct_clicktrue"></script>
-    {% comment %} Used for Shopify and ClickCease connection for blocking bots. This is UET tag from Microsoft bing.{% endcomment %}
-    <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti: "73014498",enableAutoSpaTracking: true});</script>
   <title>
     {{ page_title }}
     {%- if current_tags -%}
@@ -127,10 +123,11 @@
       <link rel="preload" href="{{ 'product.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
       <noscript><link rel="stylesheet" href="{{ 'product.css' | asset_url }}"></noscript>
     {%- endif -%}
+    {%- if template == 'index' or request.path == '/pages/click-and-collect' or request.path == '/pages/click-and-collect-v3' -%}
+      {% render 'cc-ab-router' %}
+    {%- endif -%}
   </head>
   <body class="font-normal static">
-    {% comment %} Used for Shopify and ClickCease connection for blocking bots {% endcomment %}
-    <noscript><iframe src="https://ob.brilliantlocco.com/ns/eed5719f92babd0ab2d33e977f6bb5ea.html?ch=" width="0" height="0" style="display:none"></iframe></noscript>
     <div id="esf-loader"><div id="esf-loader-ring"></div></div>
     <script>
       (function(){
@@ -171,11 +168,13 @@
         </div>
         <div class="hidden md:block">{% render 'navbar' %}</div>
         <div class="bg-primary md:hidden">{% render 'searchbox' %} </div>
+        {%- unless template.suffix == 'esafety-advantage' -%}
         {% render 'esa-advantage-mobile' %}
         <!-- Mobile USP scroll strip (below search bar) -->
         <div class="block md:hidden">
           {% render 'header-upsell-section', mobile: true %}
         </div>
+        {%- endunless -%}
       </header>
 
       <!-- spacer to prevent layout jump when header becomes fixed -->
@@ -206,6 +205,7 @@
       <script defer src="{{ 'predictive-search.js' | asset_url }}"></script>
     {% endif %}
     <footer>{% sections 'footer-group' %}</footer>
+{% render 'mobile-bottom-nav' %}
 
     {% if template contains 'blog' and template != 'article' %}
   <script type="application/ld+json">
@@ -311,55 +311,44 @@
         f.parentNode.insertBefore(j, f);
       })(window, document, 'script', 'dataLayer', 'GTM-WT8Q95B');
     }
+    function loadHotjar() {
+      (function (h, o, t, j, a, r) {
+        h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments); };
+        h._hjSettings = { hjid: 2509798, hjsv: 6 };
+        a = o.getElementsByTagName('head')[0];
+        r = o.createElement('script');
+        r.async = 1;
+        r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+        a.appendChild(r);
+      })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+    }
+    function loadClarity() {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "o0rr0feh4u");
+    }
     if ('requestIdleCallback' in window) {
       requestIdleCallback(function () { loadGTM(); });
     } else {
       setTimeout(function () { loadGTM(); }, 3000);
     }
+    var _heatmapsLoaded = false;
+    function loadHeatmaps() {
+      if (_heatmapsLoaded) return;
+      _heatmapsLoaded = true;
+      loadHotjar();
+      loadClarity();
+    }
+    window.addEventListener('scroll', loadHeatmaps, { once: true });
+    window.addEventListener('click', loadHeatmaps, { once: true });
   </script>
 
   <script>
-    var podiumIsFirstVisit = !sessionStorage.getItem('podium_greeted');
-    if (podiumIsFirstVisit) sessionStorage.setItem('podium_greeted', '1');
-
-    var podiumIsMobile = window.innerWidth < 768;
-    var podiumHideGreeting = podiumIsMobile || !podiumIsFirstVisit;
-
-    function injectIntoFrame(frame) {
-      try {
-        var doc = frame.contentDocument;
-        if (!doc || !doc.body) return;
-        if (!doc.getElementById('esafety-pfix')) {
-          var css = '';
-          if (podiumHideGreeting) css += '.Prompt{display:none!important}';
-          if (podiumIsMobile) {
-            css += '.ContactBubble__TextUs{display:none!important}';
-            css += '.ContactBubble__Bubble{width:56px!important;height:56px!important;min-width:unset!important;border-radius:50%!important;padding:0!important;}';
-            css += '.ContactBubble__IconContainer{justify-content:center!important;width:100%!important;}';
-          }
-          if (css) {
-            var s = doc.createElement('style');
-            s.id = 'esafety-pfix';
-            s.textContent = css;
-            (doc.head || doc.documentElement).appendChild(s);
-          }
-        }
-        if (podiumHideGreeting) {
-          var p = doc.querySelector('.Prompt');
-          if (p) p.style.setProperty('display', 'none', 'important');
-        }
-      } catch (e) {}
-    }
-
-    function scanPodiumFrames() {
-      var frames = document.querySelectorAll('iframe');
-      for (var i = 0; i < frames.length; i++) { injectIntoFrame(frames[i]); }
-    }
-
     window.addEventListener('scroll', function loadPodiumWidget() {
       if (window.scrollY > 300) {
         window.removeEventListener('scroll', loadPodiumWidget);
-
         var script = document.createElement('script');
         script.src = 'https://connect.podium.com/widget.js#ORG_TOKEN=45d615a7-fd5b-4202-96bb-1a277644e6a7';
         script.id = 'podium-widget';
@@ -367,34 +356,7 @@
         script.setAttribute('data-styles', 'bottom: -10px;');
         script.setAttribute('data-styles-phone', 'bottom: 75px;');
         script.defer = true;
-
-        var podiumObserver = new MutationObserver(function(mutations) {
-          for (var m = 0; m < mutations.length; m++) {
-            for (var n = 0; n < mutations[m].addedNodes.length; n++) {
-              var node = mutations[m].addedNodes[n];
-              if (node.nodeName === 'IFRAME') {
-                // Re-inject after Podium finishes document.write() into the iframe
-                node.addEventListener('load', function() { injectIntoFrame(this); });
-                injectIntoFrame(node);
-              }
-            }
-          }
-          scanPodiumFrames();
-        });
-        podiumObserver.observe(document.body, { childList: true, subtree: true });
-
         document.head.appendChild(script);
-        scanPodiumFrames();
-
-        var elapsed = 0;
-        var timer = setInterval(function() {
-          elapsed += 100;
-          scanPodiumFrames();
-          if (elapsed >= 20000) {
-            clearInterval(timer);
-            podiumObserver.disconnect();
-          }
-        }, 100);
       }
     });
   </script>

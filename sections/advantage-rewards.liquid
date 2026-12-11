@@ -19,13 +19,19 @@
       </div>
       <div class="advantage-rewards__grid">
         {%- for block in section.blocks -%}
-          <div class="advantage-reward" {{ block.shopify_attributes }}>
-            <span class="advantage-reward__badge">{{ block.settings.badge | default: forloop.index }}</span>
-            <div>
-              <h3 class="advantage-reward__title">{{ block.settings.title }}</h3>
-              <p class="advantage-reward__sub">{{ block.settings.sub }}</p>
+          {%- if block.settings.card_img_url != blank -%}
+            <div class="advantage-reward advantage-reward--image" {{ block.shopify_attributes }}>
+              <img src="{{ block.settings.card_img_url }}" alt="{{ block.settings.title }}" class="advantage-reward__card-img" width="432" height="240">
             </div>
-          </div>
+          {%- else -%}
+            <div class="advantage-reward" {{ block.shopify_attributes }}>
+              <span class="advantage-reward__badge">{{ block.settings.badge | default: forloop.index }}</span>
+              <div>
+                <h3 class="advantage-reward__title">{{ block.settings.title }}</h3>
+                <p class="advantage-reward__sub">{{ block.settings.sub }}</p>
+              </div>
+            </div>
+          {%- endif -%}
         {%- endfor -%}
       </div>
     </div>
@@ -47,6 +53,7 @@
       "type": "option",
       "name": "Reward option",
       "settings": [
+        { "type": "text", "id": "card_img_url", "label": "Card image URL (CDN) — replaces box when set" },
         { "type": "text", "id": "badge", "label": "Badge (number)", "default": "1" },
         { "type": "text", "id": "title", "label": "Title", "default": "1 point per $1" },
         { "type": "text", "id": "sub", "label": "Subtitle", "default": "Towards a prepaid gift card." }
@@ -59,7 +66,7 @@
       "name": "Advantage Rewards",
       "blocks": [
         { "type": "option", "settings": { "badge": "1", "title": "1 point per $1", "sub": "Towards a prepaid gift card." } },
-        { "type": "option", "settings": { "badge": "2", "title": "2 points per $1", "sub": "As credit on your next eSafety order." } }
+        { "type": "option", "settings": { "badge": "2", "title": "1.5 points per $1", "sub": "As credit on your next eSafety order." } }
       ]
     }
   ]

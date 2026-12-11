@@ -126,8 +126,8 @@
   width: 8px; height: 8px;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
-  transform: rotate(-45deg);
-  margin-top: -2px;
+  transform: rotate(45deg);
+  margin-top: -4px;
 }
 
 /* ------------- HEADER ------------- */
@@ -193,15 +193,24 @@
 @media (max-width: 900px) {
   .advantage-hero__grid { grid-template-columns: 1fr; gap: 40px; }
 }
+.advantage-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .advantage-hero__eyebrow { margin-bottom: 24px; }
 .advantage-hero__title { margin-bottom: 20px; color: var(--adv-white); }
-.advantage-hero__desc { max-width: 420px; margin-bottom: 32px; color: var(--adv-text-on-dark); }
+.advantage-hero__desc { max-width: 420px; margin-bottom: 0; color: var(--adv-text-on-dark); }
 .advantage-hero__actions {
   display: flex;
   align-items: center;
   gap: 28px;
-  margin-bottom: 28px;
   flex-wrap: wrap;
+}
+.advantage-hero__actions--visual {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
 }
 .advantage-hero__note {
   display: flex;
@@ -209,6 +218,7 @@
   gap: 10px;
   font-size: 12px;
   color: var(--adv-text-on-dark);
+  margin-top: 20px;
 }
 .advantage-hero__note::before {
   content: "";
@@ -220,103 +230,45 @@
     linear-gradient(-45deg, transparent 45%, var(--adv-text-on-dark) 45%, var(--adv-text-on-dark) 55%, transparent 55%);
 }
 
-/* Hero visual: card + chips */
+/* Hero visual: bg image + logo + actions */
 .advantage-hero__visual {
   position: relative;
-  min-height: 320px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  min-height: 420px;
+  overflow: hidden;
+  padding: 48px 40px;
 }
-.advantage-hero__card {
-  width: min(100%, 520px);
-  aspect-ratio: 551 / 310;
-  background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 100%);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 16px;
-  transform: rotate(-9.84deg);
-  box-shadow: 0 30px 60px rgba(0,0,0,.4);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--adv-text-on-dark);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.advantage-hero__card img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; display: block; }
-.advantage-hero__card--has-image {
-  background: transparent;
-  border: none;
-  aspect-ratio: auto;
-  width: min(100%, 560px);
-  padding: 0;
-}
-.advantage-hero__card--has-image img { height: auto; object-fit: contain; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
-
-.advantage-hero__chip {
+.advantage-hero__bg {
   position: absolute;
-  background: var(--adv-white);
-  color: var(--adv-black);
-  border-radius: 10px;
-  padding: 10px 14px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.advantage-hero__logo-wrap {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 12px 30px rgba(0,0,0,.35);
-  font-family: var(--adv-font);
-}
-.advantage-hero__chip--points {
-  top: 20px; right: 6%;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 18px;
-}
-.advantage-hero__chip--points strong {
-  font-weight: 800;
-  font-size: 26px;
-  line-height: 1;
-}
-.advantage-hero__chip--points span {
-  font-size: 10px;
-  font-weight: 300;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-}
-.advantage-hero__chip--reward {
-  bottom: 10px; left: 4%;
-}
-.advantage-hero__gift {
-  width: 42px; height: 42px;
-  background: var(--adv-yellow);
-  border-radius: 50%;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  width: 100%;
+  flex: 1;
 }
-.advantage-hero__gift::before {
-  content: "";
-  width: 18px; height: 14px;
-  border: 1.5px solid var(--adv-black);
-  border-radius: 2px;
-  background: transparent;
-  box-shadow: inset 0 3px 0 0 var(--adv-yellow), 0 -3px 0 0 var(--adv-black);
+.advantage-hero__logo-img {
+  max-width: min(100%, 420px);
+  height: auto;
+  display: block;
 }
-.advantage-hero__chip--reward .adv-reward-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-.advantage-hero__chip--reward .adv-reward-text small {
-  font-size: 9px;
-  font-weight: 300;
-}
-.advantage-hero__chip--reward .adv-reward-text strong {
+.advantage-hero__logo-placeholder {
+  font-size: clamp(28px, 5vw, 48px);
   font-weight: 700;
-  font-size: 13px;
+  color: var(--adv-white);
+  opacity: .2;
 }
 
 /* ------------- TICKER STRIP ------------- */
@@ -389,7 +341,6 @@
   border: 0.75px solid var(--adv-grey-border);
   border-radius: 16px;
   padding: 26px;
-  min-height: 309px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -421,10 +372,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 32px;
+  margin-bottom: 0;
 }
 .advantage-benefit--highlight .advantage-benefit__icon { background: var(--adv-white); }
 .advantage-benefit__icon svg { width: 34px; height: 34px; }
+.advantage-benefit__icon-img { width: 75px; height: 75px; object-fit: contain; display: block; border-radius: 50%; }
 .advantage-benefit__title {
   font-weight: 500;
   font-size: 16px;
@@ -483,6 +435,19 @@
   font-size: 12px;
   color: var(--adv-white);
   margin: 0;
+}
+
+.advantage-reward--image {
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 0;
+}
+.advantage-reward__card-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
 }
 
 /* ------------- REFERRAL ------------- */
