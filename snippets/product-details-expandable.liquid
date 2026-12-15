@@ -8,6 +8,15 @@
   smooth-scroll and tab behavior. Styling uses Tailwind utility classes.
 {% endcomment %}
 
+{%- assign _has_downloads = false -%}
+{%- if product.tags contains 'Modular Handrails'
+  or product.metafields.custom.product_installation_guide.value
+  or product.metafields.custom.product_fixings_guide.value
+  or product.metafields.custom.product_data_sheet.value
+  or product.metafields.custom.product_tabs_product_data_sheet != blank -%}
+  {%- assign _has_downloads = true -%}
+{%- endif -%}
+
 <div class="product-details-expandable mt-4 border border-gray-200 hidden md:block shopify-content-box ">
   <!-- Target section (initially hidden on small screens if desired) -->
   <div id="product-details-target" class="" tabindex="-1">
@@ -47,7 +56,7 @@
           role="tab"
           aria-selected="false"
         >
-          Data Sheets
+          Downloads
         </button>
         <button
           class="tab-btn py-3 px-4 text-sm font-medium text-gray-700 bg-white border border-gray-200 focus:outline-none hover:text-black cursor-pointer"
@@ -95,7 +104,8 @@
 {% render 'product-details-accordion',
   product: product,
   shipping_content: shipping_content,
-  buyer_guide_content: buyer_guide_content
+  buyer_guide_content: buyer_guide_content,
+  has_downloads: _has_downloads
 %}
 
 <style>
