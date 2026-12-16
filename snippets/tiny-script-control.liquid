@@ -25,6 +25,11 @@
   {% assign _header = _header | remove_first: "506.io" %}
 {% endunless %}
 
+{% comment %} Quotify quote widget only needed on product, collection and cart pages {% endcomment %}
+{% unless tiny_page_name == "product" or tiny_page_name == "collection" or tiny_page_name == "cart" %}
+  {% assign _header = _header | remove: "quotify" %}
+{% endunless %}
+
 {% comment %} Powerful Form Builder price beat popup only needed on product pages {% endcomment %}
 {% unless tiny_page_name == "product" %}
   {% assign _header = _header | remove: "powerful-form-builder" %}
