@@ -51,9 +51,11 @@
               <div class="glide__track" data-glide-el="track">
                 <ul class="glide__slides">
                   {%- for product in recommendations.products -%}
-                    <li class="glide__slide">
-                      {% render 'product-card', product: product, max_tags: 2 %}
-                    </li>
+                    {%- unless product.tags contains 'SEO Hidden' -%}
+                      <li class="glide__slide">
+                        {% render 'product-card', product: product, max_tags: 2 %}
+                      </li>
+                    {%- endunless -%}
                   {%- endfor -%}
                 </ul>
               </div>
