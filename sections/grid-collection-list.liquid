@@ -70,9 +70,10 @@
       {% endif %}
 
       {% if section.settings.image_3 %}
-        {% if section.settings.collection_3 %}
+        {% assign _url_3 = section.settings.url_3 | default: section.settings.collection_3.url %}
+        {% if _url_3 != blank %}
           <a
-            href="{{ section.settings.collection_3.url }}"
+            href="{{ _url_3 }}"
             class="block overflow-hidden relative md:flex-1"
             style="background-color: {{ section.settings.bg_color_img_3 }};"
           >
@@ -90,7 +91,7 @@
             </span>
           </span>
         {% endif %}
-        {% if section.settings.collection_3 %}
+        {% if _url_3 != blank %}
           </a>
         {% else %}
           </div>
@@ -234,6 +235,12 @@
       "type": "collection",
       "id": "collection_3",
       "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_3",
+      "label": "URL override (second column bottom)",
+      "info": "If set, overrides the collection link"
     },
     {
       "type": "header",

@@ -42,7 +42,7 @@
                 {% endif %}
               </div>
               <p class="mt-2 text-sm md:text-base">
-                {{ product.title }}
+                {{ block.settings.custom_label | default: product.title }}
               </p>
             </a>
           {% endif %}
@@ -89,6 +89,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image (same style as collections)"
+        },
+        {
+          "type": "text",
+          "id": "custom_label",
+          "label": "Custom label",
+          "info": "Overrides the product title if filled in"
         }
       ]
     }
