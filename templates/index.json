@@ -94,6 +94,7 @@
         "image_3": "shopify://shop_images/CustomSignage-tile.svg",
         "button_text_3": "CUSTOM SIGNAGE",
         "collection_3": "custom-signs",
+        "url_3": "",
         "bg_color_img_4": "#fee9a7",
         "image_4": "shopify://shop_images/bollard-transparent.webp",
         "button_text_4": "Bollards",
@@ -119,14 +120,16 @@
           "type": "product",
           "settings": {
             "product": "geotextile-filter-fabric-1",
-            "image": "shopify://shop_images/809796.jpg"
+            "image": "shopify://shop_images/809796.jpg",
+            "custom_label": ""
           }
         },
         "product_bTwhFn": {
           "type": "product",
           "settings": {
             "product": "stair-nosing-esn12",
-            "image": "shopify://shop_images/ESN12.webp"
+            "image": "shopify://shop_images/ESN12.webp",
+            "custom_label": "Stair Nosing"
           }
         },
         "collection_FJHiVH": {
