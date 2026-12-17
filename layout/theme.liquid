@@ -414,5 +414,20 @@
       }
     });
   </script>
+  {%- if customer -%}
+    {%- assign _b2b_tags = customer.tags | join: ',' | downcase -%}
+    {%- if _b2b_tags contains 'b2b' or customer.company != blank -%}
+  <script>
+    (function tagB2BSession(attempts) {
+      var tagged = { clarity: false, hj: false };
+      if (window.clarity) { clarity('set', 'customer_type', 'b2b'); tagged.clarity = true; }
+      if (window.hj) { hj('identify', {{ customer.id }}, { customer_type: 'b2b'{% if customer.company != blank %}, company: {{ customer.company | json }}{% endif %} }); tagged.hj = true; }
+      if (attempts < 20 && (!tagged.clarity || !tagged.hj)) {
+        setTimeout(function () { tagB2BSession(attempts + 1); }, 500);
+      }
+    })(0);
+  </script>
+    {%- endif -%}
+  {%- endif -%}
   </body>
 </html>
