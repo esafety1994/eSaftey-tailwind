@@ -115,28 +115,18 @@
     "adv_rewards": {
       "type": "advantage-rewards",
       "blocks": {
-        "r1": {
+        "option_49Ltpz": {
           "type": "option",
           "settings": {
-            "card_img_url": "https://cdn.shopify.com/s/files/1/0638/5175/7736/files/esafety-advantage-visa-gift-card-yellow-border.png?v=1796880623",
+            "card_img_url": "https://cdn.shopify.com/s/files/1/0638/5175/7736/files/eSafety-Advantage-1.5x-Rewards-Panel.png?v=1797473263",
             "badge": "1",
             "title": "1 point per $1",
             "sub": "Towards a prepaid gift card."
           }
-        },
-        "r2": {
-          "type": "option",
-          "settings": {
-            "card_img_url": "https://cdn.shopify.com/s/files/1/0638/5175/7736/files/esafety-advantage-store-credit-card.png?v=1796880622",
-            "badge": "2",
-            "title": "1.5 points per $1",
-            "sub": "As credit on your next eSafety order."
-          }
         }
       },
       "block_order": [
-        "r1",
-        "r2"
+        "option_49Ltpz"
       ],
       "settings": {
         "eyebrow": "Rewards",
@@ -202,7 +192,16 @@
         "cta_eyebrow": "Ready to get more from every order?",
         "cta_title": "Make loyalty your advantage",
         "cta_label": "Join eSafety Advantage",
-        "cta_link": "https://esafetysupplies.applyeasy.com.au/Credit/introduction"
+        "cta_link": "https://esafetysupplies.applyeasy.com.au/Credit/introduction",
+        "tagline": "Better pricing, meaningful rewards and dedicated support for the businesses that keep Australia moving.",
+        "col1_title": "Program",
+        "col2_title": "Support",
+        "col3_title": "Talk to our team",
+        "phone": "1300 291 700",
+        "email": "advantage@esafetysupplies.com.au",
+        "address": "396 Victoria St, Wetherill Park NSW 2164",
+        "copyright": "© 2026 eSafety Supplies. All rights reserved",
+        "disclaimer": "eSafety Advantage rewards are subject to eligibility and program terms."
       }
     }
   },
