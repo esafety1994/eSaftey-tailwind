@@ -398,6 +398,10 @@
   justify-content: end;
   align-content: center;
 }
+.advantage-rewards__grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+}
 @media (max-width: 900px) {
   .advantage-rewards__grid { justify-content: center; grid-template-columns: minmax(0, 432px); }
 }

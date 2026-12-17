@@ -17,7 +17,7 @@
           {{ section.settings.intro | default: 'Every eligible dollar spent earns points. Select the reward that works best for your business.' }}
         </p>
       </div>
-      <div class="advantage-rewards__grid">
+      <div class="advantage-rewards__grid{% if section.blocks.size == 1 %} advantage-rewards__grid--single{% endif %}">
         {%- for block in section.blocks -%}
           {%- if block.settings.card_img_url != blank -%}
             <div class="advantage-reward advantage-reward--image" {{ block.shopify_attributes }}>
