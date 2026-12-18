@@ -44,33 +44,35 @@
 {% assign display_compare_at = price_variant.compare_at_price %}
 
 {% if is_b2b and tier_type %}
-  {% assign shop_tier_map = shop.metafields.custom.b2b_tier_map.value %}
-  {% assign tier_bucket = shop_tier_map[tier_type] %}
-  {% assign category_key = product.metafields.custom.b2b_category.value | default: 'default' %}
-  {% assign tier_pct = tier_bucket[category_key] | default: tier_bucket.default | default: 8 %}
-  {% comment %}Values > 1 are treated as percentages (8 = 8%). Values <= 1 as decimals.{% endcomment %}
-  {% if tier_pct > 1 %}
-    {% assign tier_multiplier = 100 | minus: tier_pct %}
-    {% assign tier_divisor = 100 %}
-  {% else %}
-    {% assign tier_multiplier = 1 | minus: tier_pct | times: 100 %}
-    {% assign tier_divisor = 100 %}
-  {% endif %}
-
-  {% if price_variant.compare_at_price and price_variant.compare_at_price > price_variant.price %}
-    {% comment %}On sale: target = min(tier off compare_at, current_price){% endcomment %}
-    {% assign tier_price = price_variant.compare_at_price | times: tier_multiplier | divided_by: tier_divisor %}
-    {% if tier_price < price_variant.price %}
-      {% assign display_price = tier_price %}
+  {% unless tag_string contains 'b2b-exclusion' %}
+    {% assign shop_tier_map = shop.metafields.custom.b2b_tier_map.value %}
+    {% assign tier_bucket = shop_tier_map[tier_type] %}
+    {% assign category_key = product.metafields.custom.b2b_category.value | default: 'default' %}
+    {% assign tier_pct = tier_bucket[category_key] | default: tier_bucket.default | default: 8 %}
+    {% comment %}Values > 1 are treated as percentages (8 = 8%). Values <= 1 as decimals.{% endcomment %}
+    {% if tier_pct > 1 %}
+      {% assign tier_multiplier = 100 | minus: tier_pct %}
+      {% assign tier_divisor = 100 %}
+    {% else %}
+      {% assign tier_multiplier = 1 | minus: tier_pct | times: 100 %}
+      {% assign tier_divisor = 100 %}
     {% endif %}
-    {% comment %}Strike-through the original retail (compare_at) so B2B sees savings.{% endcomment %}
-    {% assign display_compare_at = price_variant.compare_at_price %}
-  {% else %}
-    {% comment %}Not on sale: apply tier % off retail (equivalent to old catalog){% endcomment %}
-    {% assign display_price = price_variant.price | times: tier_multiplier | divided_by: tier_divisor %}
-    {% comment %}Strike-through the retail price so B2B sees the tier discount visually.{% endcomment %}
-    {% assign display_compare_at = price_variant.price %}
-  {% endif %}
+
+    {% if price_variant.compare_at_price and price_variant.compare_at_price > price_variant.price %}
+      {% comment %}On sale: target = min(tier off compare_at, current_price){% endcomment %}
+      {% assign tier_price = price_variant.compare_at_price | times: tier_multiplier | divided_by: tier_divisor %}
+      {% if tier_price < price_variant.price %}
+        {% assign display_price = tier_price %}
+      {% endif %}
+      {% comment %}Strike-through the original retail (compare_at) so B2B sees savings.{% endcomment %}
+      {% assign display_compare_at = price_variant.compare_at_price %}
+    {% else %}
+      {% comment %}Not on sale: apply tier % off retail (equivalent to old catalog){% endcomment %}
+      {% assign display_price = price_variant.price | times: tier_multiplier | divided_by: tier_divisor %}
+      {% comment %}Strike-through the retail price so B2B sees the tier discount visually.{% endcomment %}
+      {% assign display_compare_at = price_variant.price %}
+    {% endif %}
+  {% endunless %}
 {% endif %}
 
 {% assign ex_price = display_price | divided_by: 1.1 | round %}
